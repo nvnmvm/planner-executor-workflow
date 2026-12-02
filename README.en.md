@@ -81,6 +81,10 @@ Name the helper and job explicitly for this task. Codex verifies access, uses on
 
 Keep provider-specific model IDs, reasoning settings, and dated verification evidence in the model reference. When a model changes, check what the CLI exposes and run a small representative task before changing a default. [Model reference](references/models.md)
 
+## Workflow improvements
+
+The [improvement backlog](improvements/README.md) records sanitized workflow observations, proposed changes, and validation evidence. Consult relevant entries when maintaining this skill; pending proposals are not active execution rules.
+
 ## Update, uninstall and licensing
 
 Install with Git and a host that can read the skill directory. Update a Git clone with `git pull --ff-only` in that directory. For an installer-managed copy, follow its update procedure. To uninstall, move the skill directory out of the host’s skill search path and start a new session. If DeepSeek Harness reads the file by explicit path, remove that reference.
