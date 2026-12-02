@@ -81,6 +81,10 @@ git clone https://github.com/nvnmvm/planner-executor-workflow.git skills/planner
 
 模型 ID、推理档位和带日期的验证记录集中维护在模型参考文件里。新模型发布后，先查 CLI 能识别的型号，再用一个有代表性的小任务验证调用结果，之后再决定是否更换默认模型。[模型参考](references/models.md)
 
+## 工作流改进意见
+
+[改进意见库](improvements/README.md) 用于记录实际使用经验、待评估建议和验证结果。维护本 Skill 时按索引检查相关条目；未验证建议不作为生效规则。
+
 ## 更新、卸载与许可证
 
 首次安装需要 Git 和能读取技能目录的宿主。Git 克隆安装可在技能目录执行 `git pull --ff-only` 更新。用安装器安装的副本按该安装器的流程更新。卸载时将该技能目录移出宿主的技能搜索路径，再重开会话。若 DeepSeek Harness 通过显式路径读取，移除该引用即可。
