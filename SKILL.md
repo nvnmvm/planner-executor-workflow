@@ -40,3 +40,7 @@ The host owns planning, implementation, validation and final review using its na
 At each task boundary, record observed results, evidence and outstanding work. Use existing project validation commands. For bug fixes, compare the same reproducer before and after when feasible. Add intermediate GPT review only for concrete high risk. At final review, check approved scope and requirements, then the focused diff, tests and regressions. Report changed files, actual results, skipped checks and remaining risks.
 
 Lead with the result and verification, explain unfamiliar terms on first use and make the final report self-contained.
+
+## Skill maintenance feedback
+
+When maintaining this skill or explicitly recording workflow feedback, consult the [improvement backlog](improvements/README.md) and relevant entries. Deduplicate feedback, distinguish observed results from proposals, and verify approved changes before marking them complete. Pending feedback does not override approved task scope or active instructions. Do not scan the backlog during unrelated execution tasks.
