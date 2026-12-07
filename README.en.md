@@ -1,6 +1,6 @@
 # Planner–Executor Workflow · 规划技能
 
-Every plan provides both GPT and Gemini recommendations by Planner, Executor, Reviewer, applicable subagent role and actual subtask, with reasoning effort, fit, cost, tools/host, availability and a preferred route. Use GPT-6.2 Sol or Gemini 4 Hydrogen/Neon for routine work, GPT-6.2 Astra or Gemini 4 Neon/Carbon for complex planning. Preserve project-required acceptance. [Model scores and task routing](references/model-scorecard.md)
+Every plan provides both GPT and Gemini recommendations by Planner, Executor, Reviewer, applicable subagent role and actual subtask, with reasoning effort, fit, cost, tools/host, availability and a preferred route. Use GPT-6.2 Sol by default for GPT planning at every complexity level, increasing supported reasoning effort for complex tasks; choose Gemini 4 Hydrogen/Neon/Carbon as appropriate. Astra is opt-in only when explicitly requested by the user. GPT review defaults to Sol; preserve project-required acceptance. [Model scores and task routing](references/model-scorecard.md)
 
 English · [简体中文](README.md)
 

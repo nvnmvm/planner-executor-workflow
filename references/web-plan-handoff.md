@@ -12,7 +12,7 @@ Repository/revision: <path and commit or unverified>
 Decisions and constraints: <only decisions that must be preserved>
 Approval state: <proposal, or user explicitly authorized execution>
 
-Role recommendations (separate from authorization):
+Role recommendations (separate from authorization; GPT Planner defaults to Sol at every complexity level, GPT Reviewer defaults to Sol, Astra only on explicit user request):
 - Planner: <GPT model/effort/fit/cost/host/availability; Gemini model/effort/fit/cost/host/availability; preferred>
 - Executor: <GPT and Gemini, same fields; preferred; approved PINNED or CAPABILITY route>
 - Explorer/Subagent: <GPT and Gemini for each enabled role/subtask; N/A if disabled>

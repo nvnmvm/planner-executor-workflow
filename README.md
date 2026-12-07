@@ -1,6 +1,6 @@
 # 规划技能 · Planner–Executor Workflow
 
-每次计划分别推荐 GPT 和 Gemini 的 Planner、Executor、Reviewer 及实际子任务模型和档位，写明理由、成本、工具、可用性、首选及适用宿主组合。普通规划可用 GPT-6.2 Sol 或 Gemini 4 Hydrogen/Neon，复杂规划可用 GPT-6.2 Astra 或 Gemini 4 Neon/Carbon；最终验收按项目要求。[模型测评与任务分配](references/model-scorecard.md)
+每次计划分别推荐 GPT 和 Gemini 的 Planner、Executor、Reviewer 及实际子任务模型和档位，写明理由、成本、工具、可用性、首选及适用宿主组合。GPT 规划统一默认 GPT-6.2 Sol，复杂任务提高推理档位；Gemini 仍按任务选择 Hydrogen/Neon/Carbon。Astra 仅在用户明确指定时才推荐或使用，不自动升级；最终验收按项目要求，GPT 验收默认 Sol。[模型测评与任务分配](references/model-scorecard.md)
 
 简体中文 · [English](README.en.md)
 

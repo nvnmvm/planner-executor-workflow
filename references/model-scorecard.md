@@ -46,4 +46,4 @@ Argo-Bench v1.4.3 让模型完成 210 个企业数据任务。下列分数是平
 
 ## 当前推荐更新 · 2026-12-07
 
-以 [最新推荐与官方来源](models.md#current-recommendation-catalog--2026-12-07) 为准。2026-11-30 Antigravity 消费级 Gemini 3.8 Flash / Gemini 4 Argon 退役；历史分数保留，但不再作为默认候选。当前 GPT：Astra 6.2 高风险，Sol 6.2 常规规划/执行，Terra 6.1 视觉/UI，Luna 6 简单操作；Gemini：Neon/Carbon 复杂规划与审查，Hydrogen 日常执行及低成本工作。每个计划按角色及实际子任务分别列 GPT 与 Gemini 的型号、档位、理由、资源、工具/宿主、可用性和首选；不可用或未核实明确标注，推荐不等于授权。现有高风险任务所要求的 GPT 独立验收保持不变。没有新的同场实测，不能把历史分数直接当成当前榜单。
+以 [最新推荐与官方来源](models.md#current-recommendation-catalog--2026-12-07) 为准。2026-11-30 Antigravity 消费级 Gemini 3.8 Flash / Gemini 4 Argon 退役；历史分数保留，但不再作为默认候选。当前 GPT：Sol 6.2 为各难度规划及 GPT 验收的默认推荐，高风险提高支持的推理档位；Astra 仅用户明确点名时才推荐或调用，不因 L3 自动升级；Terra 6.1 视觉/UI，Luna 6 简单操作；Gemini：Neon/Carbon 复杂规划与审查，Hydrogen 日常执行及低成本工作。每个计划按角色及实际子任务分别列 GPT 与 Gemini 的型号、档位、理由、资源、工具/宿主、可用性和首选；不可用或未核实明确标注，推荐不等于授权。现有高风险任务所要求的 GPT 独立验收保持不变。没有新的同场实测，不能把历史分数直接当成当前榜单。
