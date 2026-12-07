@@ -1,8 +1,7 @@
 # Planner–Executor Workflow
 
 Use this skill to route coding work through the current Codex project's configured
-`explorer` and `executor` agents. Keep model selection in the effective Codex
-configuration; do not hardcode model IDs in task instructions.
+`explorer` and `executor` agents. Keep actual model selection in the effective Codex configuration. Every plan lists GPT and Gemini model/effort recommendations by role and subtask per [the shared planning rules](../SKILL.md#plan-and-approval); recommendations are not hardcoded execution mandates or automatic fallbacks. Approved PINNED/CAPABILITY routing and Subagent Mode take precedence over local defaults.
 
 ## Before starting
 
@@ -109,6 +108,8 @@ Use the user request and Explorer report to produce a mechanical handoff for
 ```text
 Objective
 Relevant files
+Role and subtask GPT/Gemini model recommendations (effort, reason, cost, host, availability, preferred)
+Approved route, ownership, subagent mode and authorized fallback
 Steps
 Constraints
 Acceptance criteria

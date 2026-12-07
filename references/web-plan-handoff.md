@@ -12,12 +12,23 @@ Repository/revision: <path and commit or unverified>
 Decisions and constraints: <only decisions that must be preserved>
 Approval state: <proposal, or user explicitly authorized execution>
 
+Role recommendations (separate from authorization):
+- Planner: <GPT model/effort/fit/cost/host/availability; Gemini model/effort/fit/cost/host/availability; preferred>
+- Executor: <GPT and Gemini, same fields; preferred; approved PINNED or CAPABILITY route>
+- Explorer/Subagent: <GPT and Gemini for each enabled role/subtask; N/A if disabled>
+- Reviewer: <GPT and Gemini, same fields; preferred; project-required acceptance owner>
+- Host combinations: <GPT→GPT; Gemini→GPT; GPT→Gemini; Gemini→Gemini; identify feasible/unsupported, preferred and required handoff; no implied dispatch>
+- Model source/date: <current official host catalogs; known availability or PENDING_PREFLIGHT; actual model or UNKNOWN>
+- Subagent mode / authorized fallback: <explicit decision; fallback only if approved>
+
 Tasks:
 - ID: T1
   Objective: <one bounded outcome>
   Difficulty and reason: <level and brief rationale>
   Model routing: <PINNED exact model, or CAPABILITY requirements; actual model or UNKNOWN>
-  Preferred model: <exact ID, reason, known availability>
+  GPT recommendation: <model/ID, effort, fit, relative cost, host/tools, availability>
+  Gemini recommendation: <model/ID, effort, fit, relative cost, host/tools, availability>
+  Preferred model: <one preferred route and reason; recommendations do not authorize invocation>
   Optional fallback: <model and switching condition; omit if unnecessary>
   Cost: <estimate or unknown>
   Tool/host: <native agent, CLI, connector, or UI tool>
@@ -28,15 +39,15 @@ Tasks:
   Acceptance: <observable conditions>
   Validation: <discovered commands and expected evidence>
 
-Final review: <exact GPT model ID, evidence to check, and GPT handoff if unavailable>
+Final review: <GPT and Gemini recommendations; actual authorized reviewer and evidence; preserve required GPT acceptance or mark pending>
 External actions: <publishing or other externally visible changes>
 ```
 
 Example subtask table for any host:
 
-| Subtask | Difficulty and reason | Model (PINNED/CAPABILITY; actual or UNKNOWN) | Cost | Tool/host | Depends on | Validation |
+| Subtask | Difficulty and reason | GPT (effort; fit/cost) | Gemini (effort; fit/cost) | Preferred route / host / availability | Depends on | Validation |
 | --- | --- | --- | --- | --- | --- | --- |
-| T1: inspect parser callers | Level 2: several files | CAPABILITY: coding; `gpt-6-luna` for bounded repository inspection (availability unverified) | Low/unknown | Native workspace | None | Parser tests and diff review |
+| T1: inspect parser callers | Level 2: several files | GPT-6.2 Sol Medium; repository analysis; medium | Gemini 4 Hydrogen Medium; bounded discovery; lower | CAPABILITY: coding; Sol preferred in Codex, native workspace; both availability PENDING_PREFLIGHT, actual UNKNOWN | None | Parser tests and diff review |
 
 Keep the plan short. Separate tasks only when ownership or dependencies justify
 it. Verify requested models are callable with required tools and permissions; a
@@ -47,7 +58,7 @@ For UI work, name the app, required result, and available UI permissions.
 
 ## Worked example: One optional exporter behavior
 
-T1 delivers one outcome: the exporter can skip blank lines when requested and preserves existing output by default. One owner handles the whole change. Recommended GPT executor: `gpt-6-luna` (availability unverified).
+T1 delivers one outcome: the exporter can skip blank lines when requested and preserves existing output by default. One owner handles the whole change. Illustrative recommendations: GPT-6 Luna Medium or Gemini 4 Hydrogen Medium for a bounded change; prefer Luna on Codex or Hydrogen on Antigravity after verifying native access, both lower relative cost, availability unverified. Planner and Reviewer also require dual recommendations in a full plan; this abbreviated example shows the execution steps.
 
 | Step | Action | Expected observation |
 | --- | --- | --- |
@@ -55,7 +66,7 @@ T1 delivers one outcome: the exporter can skip blank lines when requested and pr
 | T1.2 | Add the opt-in filter at the identified boundary. | With the option enabled, whitespace-only lines disappear and nonblank entries retain their formatting. |
 | T1.3 | Compare default output with the baseline, then check enabled output on the same fixture. | Both checks have recorded results, with any skipped check identified. |
 
-Final review: `gpt-6.1-sol` (availability unverified) checks the approved behavior and regression evidence.
+Final review: GPT-6.2 Sol Medium or Gemini 4 Neon Medium (availability unverified; medium relative cost) for checking approved behavior and regression evidence. Preserve the authorized GPT acceptance owner where required.
 
 ## Worked example: Reject a mismatched task result
 

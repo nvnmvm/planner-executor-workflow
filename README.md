@@ -1,6 +1,6 @@
 # 规划技能 · Planner–Executor Workflow
 
-普通规划可由 Gemini 4 Hydrogen 或 GPT-6.2 Sol 拆解需求、依赖和验收条件。跨模块设计可选 Gemini 4 Neon 或 Sol。高风险规划由项目指定的 GPT Astra 负责，最终由 GPT 验收。[模型测评与任务分配](references/model-scorecard.md)
+每次计划分别推荐 GPT 和 Gemini 的 Planner、Executor、Reviewer 及实际子任务模型和档位，写明理由、成本、工具、可用性、首选及适用宿主组合。普通规划可用 GPT-6.2 Sol 或 Gemini 4 Hydrogen/Neon，复杂规划可用 GPT-6.2 Astra 或 Gemini 4 Neon/Carbon；最终验收按项目要求。[模型测评与任务分配](references/model-scorecard.md)
 
 简体中文 · [English](README.en.md)
 
@@ -12,15 +12,17 @@
 
 以下是演示，展示计划与验收写法。
 
-| 子任务 | 难度 | 建议模型或能力 | 验收 |
-| --- | --- | --- | --- |
-| 找出颜色定义和主题入口 | 低 | 可读仓库的低成本原生模型 | 列出相关文件和现有主题逻辑 |
-| 实现切换并保存偏好 | 中 | 能修改前端并运行测试的原生模型 | 切换生效，刷新后保留选择 |
-| 检查两种主题的可读性 | 中 | 能在浏览器验证的执行端 | 链接、文本和焦点状态清晰可见 |
+| 子任务 | 难度 | GPT 推荐 | Gemini 推荐 | 验收 |
+| --- | --- | --- | --- | --- |
+| 找出颜色定义和主题入口 | 低 | GPT-6 Luna Medium | Gemini 4 Hydrogen Medium | 列出相关文件和现有主题逻辑 |
+| 实现切换并保存偏好 | 中 | GPT-6.2 Sol Medium | Gemini 4 Hydrogen High | 切换生效，刷新后保留选择 |
+| 检查两种主题的可读性 | 中 | GPT-6.1 Terra Medium | Gemini 4 Neon Medium（需 UI 权限） | 链接、文本和焦点状态清晰可见 |
+
+演示：Planner Sol Medium / Neon Medium；Executor Sol Medium / Hydrogen High；Reviewer Sol High / Neon High，按项目要求由 GPT 完成正式验收。低至中等相对成本，实际权限与价格待核；Codex 首选原生 GPT，Antigravity 可选原生 Gemini 或经批准交接给 GPT。完整任务单还需注明各角色实际路由、理由、工具与授权。
 
 说「按方案执行」可以在当前会话开工。如果想换到另一台电脑执行，就说「按这个方案执行，上传到项目闭环」，把确认版交给相应项目的执行端。[项目闭环](https://github.com/nvnmvm/ai-xiangmu-bihuan) · [计划交接模板](references/web-plan-handoff.md)
 
-实现主题切换可首选 `gpt-6-luna`，因为改动范围明确，也有具体验收步骤。有实际切换条件时再列备用模型，最后由 GPT 验收。
+实现主题切换可首选 GPT-6.2 Sol Medium 或 Gemini 4 Hydrogen High，因为改动范围明确且有具体验收步骤。实际路由由获批计划决定；备用模型仅在获批切换条件下调用。
 
 ## 安装与快速开始
 
@@ -60,11 +62,12 @@ git clone https://github.com/nvnmvm/planner-executor-workflow.git skills/planner
 
 安装写法参考 [OpenAI Skills](https://github.com/openai/skills#installing-a-skill) 和 [OpenClaw 工作区技能指南](https://docs.openclaw.ai/tools/skills)。
 
-## 三个平台怎么分工
+## 不同平台怎么分工
 
 | 从哪里发起 | 谁来完成 |
 | --- | --- |
 | Codex | Codex 负责规划。如果 Codex 按另一位 Planner 的计划担任 Executor，正式验收仍由原 Planner 负责。原生委派须确认模型可调用且权限合适；外部 CLI 须获得针对本任务的明确授权。 |
+| Antigravity | Gemini 可规划并交接给 GPT Executor，或使用获批的原生 Gemini 路线；不能假定内置跨厂商调度，已批准 READY 计划不自动重做。 |
 | DeepSeek Harness 或 OpenClaw | 当前平台用自身能力完成工作，并遵守上述计划确认要求。按 CAPABILITY 选择时，当前模型满足要求就继续使用。 |
 | 经 Codex 授权的 CLI 助手 | 只完成指定的有限子任务并交回证据，不继续递归委派。 |
 
@@ -74,7 +77,7 @@ git clone https://github.com/nvnmvm/planner-executor-workflow.git skills/planner
 
 针对当前任务明确说出助手名称和任务范围。Codex 会先确认访问权限，只执行获准范围，并检查返回结果。
 
-- “这一步用 Antigravity 的 Gemini Flash 查一下这个参数的官方文档，附上来源。” Codex 用 `agy models` 核对型号，再通过 `agy -p` 的 `--model` 参数指定模型。
+- “这一步用 Antigravity 的 Gemini 4 Hydrogen 查一下这个参数的官方文档，附上来源。” Codex 用 `agy models` 核对型号，再通过 `agy -p` 的 `--model` 参数指定模型。
 - “用 DeepSeek Harness 的阿里云 Flash 模型，从这段日志里提取错误信息。” Codex 通过 `dsh headless --patch` 选择已配置的提供商和模型，把日志片段从标准输入传入。
 
 ## 模型怎么更新

@@ -1,6 +1,6 @@
 # Planner–Executor Workflow · 规划技能
 
-For ordinary plans, Hydrogen or GPT-6.2 Sol can turn clear requirements into steps and acceptance checks. Neon or Sol can plan work with cross-module dependencies. The designated GPT Astra handles high-risk planning, and GPT owns final review. [Model scores and task routing](references/model-scorecard.md)
+Every plan provides both GPT and Gemini recommendations by Planner, Executor, Reviewer, applicable subagent role and actual subtask, with reasoning effort, fit, cost, tools/host, availability and a preferred route. Use GPT-6.2 Sol or Gemini 4 Hydrogen/Neon for routine work, GPT-6.2 Astra or Gemini 4 Neon/Carbon for complex planning. Preserve project-required acceptance. [Model scores and task routing](references/model-scorecard.md)
 
 English · [简体中文](README.md)
 
@@ -12,15 +12,17 @@ Ask Codex to “Use the Planner–Executor Skill to plan dark mode for my websit
 
 Illustrative walkthrough. The checks below describe expected evidence.
 
-| Subtask | Difficulty | Suggested model or capability | Acceptance check |
-| --- | --- | --- | --- |
-| Locate color definitions and theme entry points | Low | Low-cost native model with repository access | Identify the relevant files and existing theme logic |
-| Add a toggle and persist the preference | Medium | Native model that can edit the frontend and run tests | Switching works and survives a reload |
-| Check readability in both themes | Medium | Execution host with browser tools | Links, text, and focus states are clearly visible |
+| Subtask | Difficulty | GPT recommendation | Gemini recommendation | Acceptance check |
+| --- | --- | --- | --- | --- |
+| Locate color definitions and theme entry points | Low | GPT-6 Luna Medium | Gemini 4 Hydrogen Medium | Identify the relevant files and existing theme logic |
+| Add a toggle and persist the preference | Medium | GPT-6.2 Sol Medium | Gemini 4 Hydrogen High | Switching works and survives a reload |
+| Check readability in both themes | Medium | GPT-6.1 Terra Medium | Gemini 4 Neon Medium (requires UI tools) | Links, text, and focus states are clearly visible |
+
+Illustrative roles: Planner Sol Medium / Neon Medium, Executor Sol Medium / Hydrogen High, Reviewer Sol High / Neon High. Relative cost low to medium; actual access and prices unverified. Prefer native GPT in Codex or native Gemini in Antigravity; an approved cross-host handoff is also possible. The full plan records reasons, tools, authorized route and acceptance owner.
 
 Say “Execute this plan” to start in the current session. To hand it off, say “Execute this plan and upload it to 项目闭环” so the next host can read the confirmed task. [Project workspace](https://github.com/nvnmvm/ai-xiangmu-bihuan) · [Plan handoff template](references/web-plan-handoff.md)
 
-For the implementation, recommend `gpt-6-luna` for a bounded edit with existing tests. Add a fallback only when a concrete switching condition applies. GPT reviews the result.
+For the implementation, recommend GPT-6.2 Sol Medium or Gemini 4 Hydrogen High for a bounded edit with existing tests. Only an explicitly authorized fallback with a concrete switching condition may be used. Keep the project-required independent acceptance.
 
 ## Installation and quick start
 
@@ -65,6 +67,7 @@ Installation references: [OpenAI Skills](https://github.com/openai/skills#instal
 | Where you start | Who does the work |
 | --- | --- |
 | Codex | Codex plans and reviews its own work. Native delegation requires a callable model and suitable permissions. External CLI helpers require explicit authorization for this task. |
+| Antigravity | Gemini can plan for a GPT Executor via approved handoff, or use an authorized native Gemini route. Do not assume built-in cross-provider dispatch or replan an approved READY task. |
 | DeepSeek Harness or OpenClaw | The active host performs its own workflow using its native capabilities; follow the plan approval gate above. |
 | Codex-authorized CLI helper | Handles only its named bounded subtask and returns evidence. It never delegates recursively. |
 
@@ -74,7 +77,7 @@ When Codex acts as Executor under a plan from another Planner, that original Pla
 
 Name the helper and job explicitly for this task. Codex verifies access, uses only the authorized scope, and reviews the result.
 
-- “Use Antigravity with Gemini Flash to look up the official documentation for this flag and give me the source.” Codex checks the model ID with `agy models` and passes it to `agy -p` via `--model`.
+- “Use Antigravity with Gemini 4 Hydrogen to look up the official documentation for this flag and give me the source.” Codex checks the model ID with `agy models` and passes it to `agy -p` via `--model`.
 - “Use DeepSeek Harness with my configured Aliyun Flash model to extract the errors from this excerpt.” Codex selects the provider/model overlay with `dsh headless --patch` and sends the excerpt on standard input.
 
 ## Model updates

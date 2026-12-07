@@ -28,7 +28,7 @@ Argo-Bench v1.4.3 让模型完成 210 个企业数据任务。下列分数是平
 - DeepSeek V4-Pro-0813 是另一公开型号，本机工作流只配置了 1017。旧 V4 Flash 的兼容名称可能映射到新型号。[DeepSeek 更新记录](https://api-docs.deepseek.com/updates/)
 - GPT-OSS 120B Medium、Neon 和 Argon 两个 Orchestrator 编排入口缺少本表可直接比较的规划分。编排入口可能调用多个模型，不能继承底层模型的分。Carbon 本机未列出。前次仅对 Neon 编排入口、Gemini 四个普通系列的 Medium 和 GPT-OSS 做过单轮连通测试，没有对其进行项目规划验收。
 
-## 建议采用的分配规则
+## 历史分配规则（2026-11-21，仅保留历史证据）
 
 按任务给适配分。3 表示首选候选，2 表示可用备选，1 表示只承担局部工作。评分是结合公开成绩、工作流和工具条件给出的调度判断。同分时看项目资料是否已齐全、需要哪些工具、实际可用档位和预算。
 
@@ -41,4 +41,9 @@ Argo-Bench v1.4.3 让模型完成 210 个企业数据任务。下列分数是平
 |L3 权限、迁移、并发一致性|项目指定 GPT Astra 规划与终审|Gemini 4 Neon 提供独立方案|普通模型可做 1 分的局部资料整理；遵循项目对 Astra 具体型号的要求|
 |必须操作图形界面|已配置的 GPT-6.1 Terra|有对应能力且项目明确授权的模型|能实际操作界面是前提|
 
-Gemini 普通规划可从已验证可调用的 gemini-4-hydrogen-medium 或 gemini-4-neon-medium 开始。需要更高档位时核对 agy models，榜单 High 成绩不能套给 Medium。实际规划效果宜根据项目验收记录修订，关注遗漏依赖、验收条件可执行性、返工次数。GPT 最终验收与计划起草可由不同模型负责。
+2026-11-21 时的 Gemini 普通规划候选为 gemini-4-hydrogen-medium 或 gemini-4-neon-medium（历史连通记录，不保证当前可用）。需要更高档位时核对 agy models，榜单 High 成绩不能套给 Medium。实际规划效果宜根据项目验收记录修订，关注遗漏依赖、验收条件可执行性、返工次数。GPT 最终验收与计划起草可由不同模型负责。
+
+
+## 当前推荐更新 · 2026-12-07
+
+以 [最新推荐与官方来源](models.md#current-recommendation-catalog--2026-12-07) 为准。2026-11-30 Antigravity 消费级 Gemini 3.8 Flash / Gemini 4 Argon 退役；历史分数保留，但不再作为默认候选。当前 GPT：Astra 6.2 高风险，Sol 6.2 常规规划/执行，Terra 6.1 视觉/UI，Luna 6 简单操作；Gemini：Neon/Carbon 复杂规划与审查，Hydrogen 日常执行及低成本工作。每个计划按角色及实际子任务分别列 GPT 与 Gemini 的型号、档位、理由、资源、工具/宿主、可用性和首选；不可用或未核实明确标注，推荐不等于授权。现有高风险任务所要求的 GPT 独立验收保持不变。没有新的同场实测，不能把历史分数直接当成当前榜单。
