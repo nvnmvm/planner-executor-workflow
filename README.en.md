@@ -1,6 +1,6 @@
 # Planner–Executor Workflow · 规划技能
 
-Every plan provides both GPT and Gemini recommendations by Planner, Executor, Reviewer, applicable subagent role and actual subtask, with reasoning effort, fit, cost, tools/host, availability and a preferred route. Use GPT-6.2 Sol by default for GPT planning at every complexity level, increasing supported reasoning effort for complex tasks; choose Gemini 4 Hydrogen/Neon/Carbon as appropriate. Astra is opt-in only when explicitly requested by the user. GPT review defaults to Sol; preserve project-required acceptance. [Model scores and task routing](references/model-scorecard.md)
+Every plan provides both GPT and Gemini recommendations by Planner, Executor, Reviewer, applicable subagent role and actual subtask, with reasoning effort, fit, cost, tools/host, availability and a preferred route. Prefer the lowest sufficient cost: plan with Sol Medium/High or Neon Medium/High (default ceiling High), execute ordinary changes with Terra Low/Medium or Hydrogen Medium, and use Luna Medium or Hydrogen Low for bounded lookup or packaging. Reserve Sol High/Neon High execution for justified difficult core work; review with Sol High/Neon High, preserving project-required acceptance. Astra and planning/review effort above High require explicit user approval. [Model scores and task routing](references/model-scorecard.md)
 
 English · [简体中文](README.md)
 
@@ -18,15 +18,15 @@ Illustrative walkthrough. The checks below describe expected evidence.
 
 | Subtask | Difficulty | GPT recommendation | Gemini recommendation | Acceptance check |
 | --- | --- | --- | --- | --- |
-| Locate color definitions and theme entry points | Low | GPT-6 Luna Medium | Gemini 4 Hydrogen Medium | Identify the relevant files and existing theme logic |
-| Add a toggle and persist the preference | Medium | GPT-6.2 Sol Medium | Gemini 4 Hydrogen High | Switching works and survives a reload |
-| Check readability in both themes | Medium | GPT-6.1 Terra Medium | Gemini 4 Neon Medium (requires UI tools) | Links, text, and focus states are clearly visible |
+| Locate color definitions and theme entry points | Low | GPT-6 Luna Medium | Gemini 4 Hydrogen Low | Identify the relevant files and existing theme logic |
+| Add a toggle and persist the preference | Medium | GPT-6.1 Terra Medium | Gemini 4 Hydrogen Medium | Switching works and survives a reload |
+| Check readability in both themes | Medium | GPT-6.1 Terra Medium | Gemini 4 Hydrogen Medium (requires UI tools) | Links, text, and focus states are clearly visible |
 
-Illustrative roles: Planner Sol Medium / Neon Medium, Executor Sol Medium / Hydrogen High, Reviewer Sol High / Neon High. Relative cost low to medium; actual access and prices unverified. Prefer native GPT in Codex or native Gemini in Antigravity; an approved cross-host handoff is also possible. The full plan records reasons, tools, authorized route and acceptance owner.
+Illustrative roles: Planner Sol Medium / Neon Medium, Executor Terra Medium / Hydrogen Medium, Reviewer Sol High / Neon High. Relative cost low to medium; actual access and prices unverified. Prefer native GPT in Codex or native Gemini in Antigravity; an approved cross-host handoff is also possible. The full plan records reasons, tools, authorized route and acceptance owner.
 
 Say “Execute this plan” to start in the current session. To hand it off, say “Execute this plan and upload it to 项目闭环” so the next host can read the confirmed task. [Project workspace](https://github.com/nvnmvm/ai-xiangmu-bihuan) · [Plan handoff template](references/web-plan-handoff.md)
 
-For the implementation, recommend GPT-6.2 Sol Medium or Gemini 4 Hydrogen High for a bounded edit with existing tests. Only an explicitly authorized fallback with a concrete switching condition may be used. Keep the project-required independent acceptance.
+For the implementation, recommend GPT-6.1 Terra Medium or Gemini 4 Hydrogen Medium for a bounded edit with existing tests. Only an explicitly authorized fallback with a concrete switching condition may be used. Keep the project-required independent acceptance.
 
 ## Installation and quick start
 

@@ -1,6 +1,6 @@
 # 规划技能 · Planner–Executor Workflow
 
-每次计划分别推荐 GPT 和 Gemini 的 Planner、Executor、Reviewer 及实际子任务模型和档位，写明理由、成本、工具、可用性、首选及适用宿主组合。GPT 规划统一默认 GPT-6.2 Sol，复杂任务提高推理档位；Gemini 仍按任务选择 Hydrogen/Neon/Carbon。Astra 仅在用户明确指定时才推荐或使用，不自动升级；最终验收按项目要求，GPT 验收默认 Sol。[模型测评与任务分配](references/model-scorecard.md)
+每次计划分别推荐 GPT 和 Gemini 的 Planner、Executor、Reviewer 及实际子任务模型和档位，写明理由、成本、工具、可用性、首选及适用宿主组合。成本优先：规划 Sol Medium/High 或 Neon Medium/High（默认最高 High）；普通执行 Terra Low/Medium 或 Hydrogen Medium；简单查找与打包 Luna Medium 或 Hydrogen Low；高风险核心执行有理由才用 Sol High 或 Neon High。验收 Sol High / Neon High，保持项目验收责任。超过规划/验收 High 或使用 Astra 仅用户明确批准，不自动升级。[模型测评与任务分配](references/model-scorecard.md)
 
 简体中文 · [English](README.en.md)
 
@@ -18,15 +18,15 @@ L0 DIRECT：明确授权的简单操作直接处理；L1 LIGHT：合并相同角
 
 | 子任务 | 难度 | GPT 推荐 | Gemini 推荐 | 验收 |
 | --- | --- | --- | --- | --- |
-| 找出颜色定义和主题入口 | 低 | GPT-6 Luna Medium | Gemini 4 Hydrogen Medium | 列出相关文件和现有主题逻辑 |
-| 实现切换并保存偏好 | 中 | GPT-6.2 Sol Medium | Gemini 4 Hydrogen High | 切换生效，刷新后保留选择 |
-| 检查两种主题的可读性 | 中 | GPT-6.1 Terra Medium | Gemini 4 Neon Medium（需 UI 权限） | 链接、文本和焦点状态清晰可见 |
+| 找出颜色定义和主题入口 | 低 | GPT-6 Luna Medium | Gemini 4 Hydrogen Low | 列出相关文件和现有主题逻辑 |
+| 实现切换并保存偏好 | 中 | GPT-6.1 Terra Medium | Gemini 4 Hydrogen Medium | 切换生效，刷新后保留选择 |
+| 检查两种主题的可读性 | 中 | GPT-6.1 Terra Medium | Gemini 4 Hydrogen Medium（需 UI 权限） | 链接、文本和焦点状态清晰可见 |
 
-演示：Planner Sol Medium / Neon Medium；Executor Sol Medium / Hydrogen High；Reviewer Sol High / Neon High，按项目要求由 GPT 完成正式验收。低至中等相对成本，实际权限与价格待核；Codex 首选原生 GPT，Antigravity 可选原生 Gemini 或经批准交接给 GPT。完整任务单还需注明各角色实际路由、理由、工具与授权。
+演示：Planner Sol Medium / Neon Medium；Executor Terra Medium / Hydrogen Medium；Reviewer Sol High / Neon High，按项目要求由 GPT 完成正式验收。低至中等相对成本，实际权限与价格待核；Codex 首选原生 GPT，Antigravity 可选原生 Gemini 或经批准交接给 GPT。完整任务单还需注明各角色实际路由、理由、工具与授权。
 
 说「按方案执行」可以在当前会话开工。如果想换到另一台电脑执行，就说「按这个方案执行，上传到项目闭环」，把确认版交给相应项目的执行端。[项目闭环](https://github.com/nvnmvm/ai-xiangmu-bihuan) · [计划交接模板](references/web-plan-handoff.md)
 
-实现主题切换可首选 GPT-6.2 Sol Medium 或 Gemini 4 Hydrogen High，因为改动范围明确且有具体验收步骤。实际路由由获批计划决定；备用模型仅在获批切换条件下调用。
+实现主题切换可首选 GPT-6.1 Terra Medium 或 Gemini 4 Hydrogen Medium，因为改动范围明确且有具体验收步骤。实际路由由获批计划决定；备用模型仅在获批切换条件下调用。
 
 ## 安装与快速开始
 

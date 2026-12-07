@@ -13,7 +13,7 @@ Repository/revision: <path and commit or unverified>
 Decisions and constraints: <only decisions that must be preserved>
 Approval state: <proposal, or user explicitly authorized execution>
 
-Role recommendations (separate from authorization; GPT Planner defaults to Sol at every complexity level, GPT Reviewer defaults to Sol, Astra only on explicit user request):
+Role recommendations (separate from authorization; GPT Planner Sol Medium/High, Gemini Neon Medium/High; Reviewer Sol High/Neon High; ordinary Executor Terra Low/Medium or Hydrogen Medium; bounded lookup Luna Medium/Hydrogen Low; stronger core execution only with justified risk; planning/review above High and Astra only by explicit user request):
 - Planner: <GPT model/effort/fit/cost/host/availability; Gemini model/effort/fit/cost/host/availability; preferred>
 - Executor: <GPT and Gemini, same fields; preferred; approved PINNED or CAPABILITY route>
 - Explorer/Subagent: <GPT and Gemini for each enabled role/subtask; N/A if disabled>
@@ -47,7 +47,7 @@ Example subtask table for any host:
 
 | Subtask | Difficulty and reason | GPT (effort; fit/cost) | Gemini (effort; fit/cost) | Preferred route / host / availability | Depends on | Validation |
 | --- | --- | --- | --- | --- | --- | --- |
-| T1: inspect parser callers | Level 2: several files | GPT-6.2 Sol Medium; repository analysis; medium | Gemini 4 Hydrogen Medium; bounded discovery; lower | CAPABILITY: coding; Sol preferred in Codex, native workspace; both availability PENDING_PREFLIGHT, actual UNKNOWN | None | Parser tests and diff review |
+| T1: inspect parser callers | Level 2: several files | GPT-6 Luna Medium; bounded discovery; lower | Gemini 4 Hydrogen Low; bounded discovery; lower | CAPABILITY: repository inspection; Luna preferred in Codex, native workspace; both availability PENDING_PREFLIGHT, actual UNKNOWN | None | Parser tests and diff review |
 
 Keep the plan proportionate. LIGHT may combine matching role recommendations and use a single outcome; STANDARD lists independent outcomes and dependencies; DEEP retains risk gates, rollback and verification details. Define both model families once per owner, reference the full profile explicitly and list only justified exceptions. If one outcome equals one step, combine their presentation; in project TASKs preserve required Step ID, Action, Expected Result, Files/Scope and Verification columns and map outcome-level metadata to those IDs. Never drop required fields or acceptance checks, or change an approved route. Separate tasks only when ownership or dependencies justify it. Verify requested models are callable with required tools and permissions; a
 model catalog alone is not proof. In CAPABILITY mode, use the current host/model

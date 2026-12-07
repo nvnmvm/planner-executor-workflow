@@ -19,13 +19,15 @@ Official sources checked on 2026-12-07: [Antigravity model selection](https://an
 
 | Work type | GPT recommendation | Gemini recommendation | Relative resource use / reason |
 | --- | --- | --- | --- |
-| Simple edits, triage, packaging | GPT-6 Luna Low/Medium | Gemini 4 Hydrogen Low/Medium | Lower; bounded outcomes |
-| Routine planning, implementation, tests | GPT-6.2 Sol Medium/High | Gemini 4 Hydrogen Medium/High or Neon Medium for planning | Low to medium/high; fit depends on complexity |
-| Cross-module planning and implementation | GPT-6.2 Sol High | Gemini 4 Neon Medium/High | Medium/high; dependencies and testing |
-| High-risk architecture, permissions, concurrency, review | GPT-6.2 Sol High/Extra High; Astra only if explicitly requested | Gemini 4 Neon High/Extra or Carbon High | High; deep reasoning, verify access |
-| Browser/desktop UI | GPT-6.1 Terra Medium (or capable authorized GPT route) | Gemini 4 Neon or Hydrogen with verified native UI capability | Tool access required; cost depends on task |
+| Bounded search, file location, simple edits, packaging | GPT-6 Luna Medium | Gemini 4 Hydrogen Low | Lower; bounded outcomes |
+| Routine planning | GPT-6.2 Sol Medium | Gemini 4 Neon Medium | Moderate; dependencies and checks |
+| Complex or high-risk planning | GPT-6.2 Sol High | Gemini 4 Neon High | Higher; complex decisions, no default Extra |
+| Ordinary implementation and tests | GPT-6.1 Terra Low/Medium | Gemini 4 Hydrogen Medium | Lower/moderate; verify coding tools and access |
+| Difficult core implementation (justified exception) | GPT-6.2 Sol High | Gemini 4 Neon High | Higher; permissions, transactions, migration, concurrency |
+| Independent review | GPT-6.2 Sol High | Gemini 4 Neon High | Higher; inspect evidence |
+| Browser/desktop UI | GPT-6.1 Terra Low/Medium | Gemini 4 Hydrogen Medium | Verify native UI tools and permissions |
 
-Hydrogen is available across Antigravity plans according to current docs; Neon and Carbon require eligible plans. Neon/Hydrogen support Low, Medium, High and Extra (CLI `xhigh`). Carbon High is a documented choice; check other effort settings at runtime. GPT-6.2 Sol is the default GPT Planner for all complexity levels; Astra is available only by explicit user request, not by automatic complexity escalation or fallback. Sol is also the default GPT reviewer; implementation/subagents can use other suitable non-Astra models. GPT-6.2 Astra/Sol are documented Work/Codex candidates; Terra/Luna access varies by plan/workspace. Do not assume model IDs, effort flags or account access are shared across hosts.
+Hydrogen is available across Antigravity plans according to current docs; Neon and Carbon require eligible plans. Neon/Hydrogen support Low, Medium, High and Extra (CLI `xhigh`). Carbon High is a documented choice; check other effort settings at runtime. User preference (2026-12-07): GPT-6.2 Sol is the default GPT Planner for all complexity levels, Medium normally and High for complex work; planning/review above High only on explicit approval. Use Terra Low/Medium or Hydrogen Medium for ordinary implementation, Luna Medium or Hydrogen Low for bounded discovery and mechanical work. Escalate core implementation only with justified concrete risk/capability requirements and approved routing. These are preferences, not fresh benchmarks or verified host entitlements; Astra is available only by explicit user request, not by automatic complexity escalation or fallback. Sol is also the default GPT reviewer; implementation/subagents can use other suitable non-Astra models. GPT-6.2 Astra/Sol are documented Work/Codex candidates; Terra/Luna access varies by plan/workspace. Do not assume model IDs, effort flags or account access are shared across hosts.
 
 Antigravity consumer-model retirements on 2026-11-30 include Gemini 3.8 Flash and Gemini 4 Argon. Do not use either as a current default recommendation; historical measurements below/elsewhere remain historical. Hydrogen replaces Flash for bounded everyday work. A stale catalog or CLI example is not proof of availability. Do not alter historical records or automatically replace a previously approved PINNED route.
 
