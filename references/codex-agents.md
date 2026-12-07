@@ -108,7 +108,8 @@ Use the user request and Explorer report to produce a mechanical handoff for
 ```text
 Objective
 Relevant files
-Role and subtask GPT/Gemini model recommendations (effort, reason, cost, host, availability, preferred)
+Planning mode (LIGHT/STANDARD/DEEP, proportional to actual risk)
+Role GPT/Gemini recommendation profiles (effort, reason, cost, host, availability, preferred); subtasks explicitly inherit the owner profile or state a justified dual-profile override
 Approved route, ownership, subagent mode and authorized fallback
 Steps
 Constraints

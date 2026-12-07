@@ -7,6 +7,7 @@ same repository revision. Use `unknown` for unverified repository facts, models,
 costs, and permissions.
 
 ```text
+Planning mode: <LIGHT/L1, STANDARD/L2, DEEP/L3; DIRECT only for authorized trivial work without a plan>
 Goal: <observable outcome>
 Repository/revision: <path and commit or unverified>
 Decisions and constraints: <only decisions that must be preserved>
@@ -26,9 +27,8 @@ Tasks:
   Objective: <one bounded outcome>
   Difficulty and reason: <level and brief rationale>
   Model routing: <PINNED exact model, or CAPABILITY requirements; actual model or UNKNOWN>
-  GPT recommendation: <model/ID, effort, fit, relative cost, host/tools, availability>
-  Gemini recommendation: <model/ID, effort, fit, relative cost, host/tools, availability>
-  Preferred model: <one preferred route and reason; recommendations do not authorize invocation>
+  Recommendation profile: <INHERIT Executor (both GPT and Gemini, effort, fit, cost, host/tools, availability and preference); or explicit named dual-profile override with rationale>
+  Preferred model: <inherit the owner profile; state a different recommendation only with a reason; does not authorize invocation>
   Optional fallback: <model and switching condition; omit if unnecessary>
   Cost: <estimate or unknown>
   Tool/host: <native agent, CLI, connector, or UI tool>
@@ -49,8 +49,7 @@ Example subtask table for any host:
 | --- | --- | --- | --- | --- | --- | --- |
 | T1: inspect parser callers | Level 2: several files | GPT-6.2 Sol Medium; repository analysis; medium | Gemini 4 Hydrogen Medium; bounded discovery; lower | CAPABILITY: coding; Sol preferred in Codex, native workspace; both availability PENDING_PREFLIGHT, actual UNKNOWN | None | Parser tests and diff review |
 
-Keep the plan short. Separate tasks only when ownership or dependencies justify
-it. Verify requested models are callable with required tools and permissions; a
+Keep the plan proportionate. LIGHT may combine matching role recommendations and use a single outcome; STANDARD lists independent outcomes and dependencies; DEEP retains risk gates, rollback and verification details. Define both model families once per owner, reference the full profile explicitly and list only justified exceptions. If one outcome equals one step, combine their presentation; in project TASKs preserve required Step ID, Action, Expected Result, Files/Scope and Verification columns and map outcome-level metadata to those IDs. Never drop required fields or acceptance checks, or change an approved route. Separate tasks only when ownership or dependencies justify it. Verify requested models are callable with required tools and permissions; a
 model catalog alone is not proof. In CAPABILITY mode, use the current host/model
 when it meets the need. Use only authorized fallbacks, preserve the current
 primary model, and do not recursively delegate.

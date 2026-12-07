@@ -6,6 +6,10 @@ English · [简体中文](README.md)
 
 A **skill** is a set of instructions an AI assistant can load for a particular kind of task. This skill helps a coding assistant take a change from a request or an existing plan through implementation, tests, and review. It uses the tools and permissions already available in the host.
 
+## Proportional planning
+
+L0 DIRECT: authorized trivial work, no formal plan. L1 LIGHT: compact plan with combined matching role recommendations and one owner by default. L2 STANDARD: dependent outcomes, ownership, routing and full validation. L3 DEEP: retain risk gates, rollback, and independent acceptance. Define dual GPT/Gemini profiles once per owner, explicitly inherit them for subtasks, and record justified exceptions only. Merge one-to-one outcome/step presentation without dropping project-required fields, approvals, safety or checks.
+
 ## Example: Add dark mode to a personal website
 
 Ask Codex to “Use the Planner–Executor Skill to plan dark mode for my website.” It presents a plan for your approval:
