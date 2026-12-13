@@ -18,13 +18,13 @@ file ownership, dependencies, acceptance criteria, and tests as the dispatch
 queue. See [web plan handoff](web-plan-handoff.md) for a compact
 format to request from the web planner.
 
-Verify only the live repository facts needed to execute safely. When the plan
-is complete and current, dispatch its ready tasks without repeating Explorer
-or planning. Use Explorer for a specific missing fact or stale path; revise only
-the affected task if the repository conflicts with the plan. Map requested
-roles and models to agents actually available here, keep shared-file edits
-serial, wait for results, and review the diff and tests before accepting a task.
-The plan does not grant extra permissions or authorize unrelated changes.
+Before dispatch, match the plan revision, task ID and baseline against current
+ownership, progress, result and acceptance. Do not rerun an accepted task or
+duplicate an active writer. With a valid approved plan, check only missing facts
+and execute only unfinished authorized steps. If the baseline, scope or route
+conflicts, pause the affected step and return the difference to the Planner.
+Do not rewrite the plan or treat READY as authorization. Use only approved roles,
+tools and routes. Local review does not replace the designated acceptance owner.
 
 ## Route by the active model
 
@@ -36,19 +36,15 @@ model IDs. Preserve the current primary model unless the user explicitly request
 a change. Report the actual model, or `UNKNOWN` when the runtime does not expose it.
 
 - **High-capability primary:** keep the current model as Planner, Architect, and
-  Reviewer. For Level 2–3 work, use the platform's supported delegation mechanism
-  to create or select lower-cost, coding-capable agents for repository discovery,
-  implementation, and tests. Default to one behaviorally read-only Explorer and
-  one Executor that may edit only when the parent session's effective permissions
-  allow it; role instructions constrain behavior and do not grant tool access.
-  The selected plan author may draft the full plan. Give each agent a bounded task and retain responsibility for repository verification,
-  difficult diagnosis, acceptance decisions, and final review in the primary
-  model.
+  Reviewer when planning locally. Level 2–3 does not enable delegation. Use only
+  explicitly approved roles for bounded, independent work. A read-only Explorer
+  cannot edit; an Executor may write only within its approved scope and the
+  parent session's effective permissions.
+  Keep diagnosis and integration with the primary. Return evidence to the
+  designated reviewer for acceptance.
 - **Lower-cost primary:** do not claim that a high-capability review occurred. If
-  the environment exposes a configured high-capability planner, escalate the
-  planning or final review to it. Otherwise execute the smallest safe workflow
-  directly, keep changes bounded, and disclose that the high-capability review
-  stage was unavailable.
+  the plan authorizes an available higher-capability reviewer, follow that route.
+  Otherwise disclose any missing review and leave required acceptance pending.
 - **Unknown capability:** preserve the effective configuration and use the normal
   project defaults. Ask for clarification only when choosing a model would cause
   material cost or behavior differences that cannot be resolved from the
@@ -63,8 +59,8 @@ otherwise pause that subtask and report the block. If overrides are unsupported,
 use configured native roles only when callable and permitted; do not silently
 change the primary model.
 
-For a bounded task that needs visual browser or desktop interaction, assign the
-UI steps to the configured `computer_operator` role when it is available. Keep
+For bounded visual browser or desktop work, use a configured `computer_operator`
+only if available and explicitly approved for those steps. Keep
 planning and review with the primary agent when the request also involves code
 or difficult judgment. The UI agent inherits available tools and app permissions;
 its role does not enable computer use by itself. Prefer a suitable connector or
@@ -74,7 +70,7 @@ screen interaction.
 Classify the request before delegating:
 
 - **Level 0 — trivial:** copy, formatting, one variable, or an obvious one-to-five-line edit. The primary agent works directly; do not spawn an agent.
-- **Level 1 — simple:** a small single-file feature or obvious bug. The primary agent may send one precise task to `executor`, then perform a quick review.
+- **Level 1 — simple:** a small single-file feature or obvious bug. Use a single owner for the fix and targeted verification.
 - **Level 2 — normal:** a multi-file feature, API, data operation, integration, or ordinary refactor. Default to the full flow below. If current evidence confirms the relevant files, call chain, and validation commands and none has changed, reuse it and explain why exploration can be skipped; fill only the evidence gaps that remain.
 - **Level 3 — complex:** work with actual risk to architecture, permission boundaries, security, consistency, data migrations, or concurrency semantics. Assign this level based on the risk, not keywords such as cache, protocol, or authentication. Small changes following an established pattern stay at the level their actual complexity warrants. For genuine Level 3 work, use deeper planning and conservative execution, with Sol High by default for GPT planning and review (Neon High as the Gemini recommendation). Do not default above High. Ordinary execution uses Terra Low/Medium or Hydrogen Medium; bounded discovery uses Luna Medium or Hydrogen Low. Justify any stronger core execution route by actual capability/risk and approved scope. Astra may be recommended or invoked only when explicitly requested by the user for the task/role; no automatic escalation or fallback to Astra.
 
@@ -82,8 +78,8 @@ Classify the request before delegating:
 
 ### 1. Explore
 
-When no sufficient supplied plan exists and exploration is needed, create
-or select one lower-cost `explorer` for bounded, read-only discovery. It may search
+For missing facts, use bounded read-only discovery. Delegate only to an
+approved `explorer`; otherwise handle it locally if authorized. An Explorer may search
 and read files but must not edit files, make architecture decisions, or spawn other
 agents. Reuse current evidence and explore only missing or changed areas. Ask for a
 concise report with only these sections:
@@ -131,7 +127,7 @@ across roles.
 
 ### 3. Execute
 
-Send the approved handoff to one lower-cost, coding-capable `executor`. Tool
+The assigned Executor performs the approved work. DISABLED means no additional workers. Tool
 access inherits the parent session's effective permissions; role instructions
 constrain behavior and do not grant permissions. The Executor may edit only when
 parent permissions allow it, and only within the plan scope. It should make the
@@ -169,7 +165,7 @@ repository unless the evidence is contradictory or incomplete.
 
 ### 5. Repair
 
-When review finds a defect, send a narrow task to the same Executor using:
+When review finds an in-scope defect, give the same authorized owner a narrow repair using:
 
 ```text
 Defect
@@ -179,19 +175,20 @@ Required change
 Validation
 ```
 
-Allow at most two ordinary repair loops. After a second failure, the primary
-agent decides whether to replan or take over only the genuinely difficult part.
+Allow at most two in-scope repair attempts. After a second failure, stop and
+return the blocker to the Planner. Do not transfer ownership implicitly.
 
 ## Concurrency, cost, and safety
 
-- Default to one Explorer and one Executor. Parallelize only fully independent
-  read-only or edit tasks with disjoint file ownership.
+- Use one owner unless delegation is approved. Parallelize only dependency-ready,
+  independent work with disjoint writes. The integration owner reruns cross-block
+  regression checks on the combined revision before submitting evidence.
 - Never let two Executors edit the same file, lockfile, migration, shared
   configuration, or tightly coupled module concurrently. Serial execution is the
   default.
 - Keep high-capability reasoning for requirements, architecture, diagnosis,
-  planning, and review. Keep search, reading, mechanical edits, ordinary tests,
-  and documentation with the lower-cost agents.
+  planning, and review. Use lower-cost routes for bounded tasks only where
+  authorized.
 - Pass paths, symbols, short evidence, diffs, errors, and test results instead of
   full source files. Do not repeat Explorer's search or Executor's summary.
 - For multi-step delegation, track task IDs, one owner per task, dependencies,
@@ -209,9 +206,9 @@ agent decides whether to replan or take over only the genuinely difficult part.
   API keys; do not delete databases, run dangerous shell commands, or make broad
   destructive changes without an explicit plan and impact check.
 
-If configured custom agents or platform delegation are unavailable, follow the
-same stages directly with the primary agent or report the limitation clearly;
-never claim that a delegated or high-capability review stage ran when it did not.
+If a required agent is unavailable, use only an explicitly authorized fallback
+for that scope. Otherwise pause the affected step and report the limitation.
+Never claim a delegated or high-capability review that did not run.
 
 ## Coordination references
 

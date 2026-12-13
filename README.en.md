@@ -70,7 +70,7 @@ Installation references: [OpenAI Skills](https://github.com/openai/skills#instal
 
 | Where you start | Who does the work |
 | --- | --- |
-| Codex | Codex plans and reviews its own work. Native delegation requires a callable model and suitable permissions. External CLI helpers require explicit authorization for this task. |
+| Codex | Codex may plan locally. When executing for another Planner, Codex returns evidence to that Planner for acceptance. Native delegation requires a callable model and suitable permissions. External CLI helpers require explicit authorization for this task. |
 | Antigravity | Gemini can plan for a GPT Executor via approved handoff, or use an authorized native Gemini route. Do not assume built-in cross-provider dispatch or replan an approved READY task. |
 | DeepSeek Harness or OpenClaw | The active host performs its own workflow using its native capabilities; follow the plan approval gate above. |
 | Codex-authorized CLI helper | Handles only its named bounded subtask and returns evidence. It never delegates recursively. |

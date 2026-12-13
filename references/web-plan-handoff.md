@@ -1,6 +1,6 @@
 # Web plan handoff
 
-Follow the [approval rules](../SKILL.md#plan-and-approval). For a GitHub handoff, confirmation to execute the presented plan authorizes posting its task sheet and executing its listed steps. Include the confirmation and its scope so the receiver can proceed directly.
+Follow the [approval rules](../SKILL.md#plan-and-approval). Approval covers only the named revision and actions. “Execute here” does not by itself authorize posting a task sheet. “Upload the plan” alone does not authorize implementation. If both were approved together, record that once; do not ask again. Never infer release or deployment permission.
 
 The planner must not claim it inspected local files unless it had access to the
 same repository revision. Use `unknown` for unverified repository facts, models,
@@ -9,9 +9,11 @@ costs, and permissions.
 ```text
 Planning mode: <LIGHT/L1, STANDARD/L2, DEEP/L3; DIRECT only for authorized trivial work without a plan>
 Goal: <observable outcome>
-Repository/revision: <path and commit or unverified>
+Identity: <project / task / plan revision; reuse existing IDs; mark replaced revisions as superseded>
+Baseline: <existing source + revision/hash or new build + target; if unknown, only approved fact-finding>
 Decisions and constraints: <only decisions that must be preserved>
-Approval state: <proposal, or user explicitly authorized execution>
+Approval: <evidence/date and scope by action: execute, post to named destination, release, deploy; unspecified = not authorized>
+Resume if applicable: <match IDs and baseline to progress/result and acceptance first; do not replay accepted work; resolve active ownership before continuing only approved unfinished steps>
 
 Role recommendations (separate from authorization; GPT Planner Sol Medium/High, Gemini Neon Medium/High; Reviewer Sol High/Neon High; ordinary Executor Terra Low/Medium or Hydrogen Medium; bounded lookup Luna Medium/Hydrogen Low; stronger core execution only with justified risk; planning/review above High and Astra only by explicit user request):
 - Planner: <GPT model/effort/fit/cost/host/availability; Gemini model/effort/fit/cost/host/availability; preferred>
@@ -20,7 +22,7 @@ Role recommendations (separate from authorization; GPT Planner Sol Medium/High, 
 - Reviewer: <GPT and Gemini, same fields; preferred; project-required acceptance owner>
 - Host combinations: <GPT→GPT; Gemini→GPT; GPT→Gemini; Gemini→Gemini; identify feasible/unsupported, preferred and required handoff; no implied dispatch>
 - Model source/date: <current official host catalogs; known availability or PENDING_PREFLIGHT; actual model or UNKNOWN>
-- Subagent mode / authorized fallback: <explicit decision; fallback only if approved>
+- Subagent mode / authorized fallback: <DISABLED or ENABLED; if enabled, specify integration owner and concurrency cap; no implied fallback>
 
 Tasks:
 - ID: T1
@@ -32,15 +34,19 @@ Tasks:
   Optional fallback: <model and switching condition; omit if unnecessary>
   Cost: <estimate or unknown>
   Tool/host: <native agent, CLI, connector, or UI tool>
-  Files/ownership: <relevant paths; sole writer for shared files>
-  Depends on: <IDs or none>
+  Owner and scope: <one owner; read/write paths; shared writes serialized by the integration owner>
+  Depends on: <prior outcome IDs or none; pause dependent work on failure>
   Steps: <stable step ID | concrete action | expected observation>
   Execution record: <same step ID | actual result | evidence or unrun reason | next step if needed>
   Acceptance: <observable conditions>
   Validation: <discovered commands and expected evidence>
 
 Final review: <GPT and Gemini recommendations; actual authorized reviewer and evidence; preserve required GPT acceptance or mark pending>
-External actions: <publishing or other externally visible changes>
+External actions: <destination and authorization reference, or NONE>
+Optional evidence (omit inapplicable lines):
+- Delegation: <shared baseline, approved limit, first sample for CLI batches, deadline; after timeout confirm the prior writer stopped and inspect the diff before any authorized reassignment>
+- Integration: <merged revision, cross-block tests, regressions and unresolved checks>
+- Delivery: <artifact/version/checksum, tested environment, real vs simulated and skipped checks; separate candidate, acceptance, release and deployment decisions; partial tests alone do not pass acceptance>
 ```
 
 Example subtask table for any host:
@@ -65,7 +71,7 @@ T1 delivers one outcome: the exporter can skip blank lines when requested and pr
 | T1.2 | Add the opt-in filter at the identified boundary. | With the option enabled, whitespace-only lines disappear and nonblank entries retain their formatting. |
 | T1.3 | Compare default output with the baseline, then check enabled output on the same fixture. | Both checks have recorded results, with any skipped check identified. |
 
-Final review: GPT-6.2 Sol Medium or Gemini 4 Neon Medium (availability unverified; medium relative cost) for checking approved behavior and regression evidence. Preserve the authorized GPT acceptance owner where required.
+Final review: GPT-6.2 Sol High or Gemini 4 Neon High (availability unverified; higher relative cost) for checking approved behavior and regression evidence. Preserve the authorized GPT acceptance owner where required.
 
 ## Worked example: Reject a mismatched task result
 
