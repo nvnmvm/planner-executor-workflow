@@ -44,9 +44,19 @@ Tasks:
 Final review: <GPT and Gemini recommendations; actual authorized reviewer and evidence; preserve required GPT acceptance or mark pending>
 External actions: <destination and authorization reference, or NONE>
 Optional evidence (omit inapplicable lines):
+- Preflight: <decision-changing unknowns, bounded read-only checks and stopping condition; verified source revision/hash or new-build target>
+- Exceptions: <trigger | authorized recovery/retry limit | stop condition | decision requiring approval; continue independent work>
+- Execution choice: <existing tool, deterministic program, model or UI; compare one owner with program concurrency against added workers, service limits and coordination cost>
+- Shared contracts: <interfaces and state semantics, dependency IDs, file owners and serial integration owner>
+- Batch manifest: <one owner maintains stable item ID, source reference, expected count, destination/name, writer, status and exception; set one aggregate request concurrency limit across all workers; distinguish empty, absent, inaccessible and out-of-scope items>
+- Incremental processing: <representative first item from acquisition through output opening and comparison; process independent items as discovered, retry failed items only, preserve verified outputs and check name collisions using distinguishable source names and never overwrite unrelated files>
+- Resource lifecycle: <temporary paths, owner, purpose, reuse/recovery needs, cleanup authorization and review time; after acceptance and confirmed writer stop, remove only authorized, identified disposable task files. Preserve originals, deliverables, shared dependencies and files of unknown ownership; check reusable tools for credentials or private data before reuse. Verify retained files and deliverable checksums after cleanup and report skipped cleanup with reasons>
+- Verification matrix: <target versions and real environments versus substitutes; normal and failure paths, disable/re-enable with external state changes during disablement, upgrade/uninstall, retained state, rollback, concurrency and long-running processes where relevant. Simulated evidence cannot replace required real-host tests>
+- Batch verification: <reconcile every expected item, order, size and fidelity as relevant; inspect rendered output and source quality separately. For lossless images compare embedded color and transparency. Report missing items and source anomalies without silently changing them>
+- Counts: <derive integer passed/eligible totals from status records; state treatment of N/A, pending and PARTIAL>
 - Delegation: <shared baseline, approved limit, first sample for CLI batches, deadline; after timeout confirm the prior writer stopped and inspect the diff before any authorized reassignment>
-- Integration: <merged revision, cross-block tests, regressions and unresolved checks>
-- Delivery: <artifact/version/checksum, tested environment, real vs simulated and skipped checks; separate candidate, acceptance, release and deployment decisions; partial tests alone do not pass acceptance>
+- Integration: <merged revision, cross-block tests, regressions and unresolved checks; independent reviewer accepts once on the integrated evidence>
+- Delivery: <predefine distinct minimum candidate and formal acceptance criteria, approved destination, checksum verification and rollback instructions. Record artifact/version, tested environment, real vs simulated and skipped checks. Record candidate delivery, acceptance, release and deployment authorization separately. PARTIAL does not pass acceptance>
 ```
 
 Example subtask table for any host:

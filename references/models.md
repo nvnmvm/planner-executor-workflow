@@ -54,6 +54,24 @@ chain helpers or recursively delegate.
 
 For bounded execution, use `gpt-6-luna` as a GPT example if the host offers it. For final review, name the user-selected or available GPT reviewer, such as `gpt-6.1-sol`. Confirm the runtime before reporting a review as complete. The Gemini and DeepSeek entries above are execution alternatives within the stated scopes.
 
+### Representative CLI probe
+
+Before an authorized substantial CLI work block, run one bounded, representative
+sample using the intended mode, flags, permission boundary and output format.
+Check the effective mode and permissions, usable output against the acceptance
+condition, elapsed time, exit status and budget. A catalog entry or successful
+process exit alone is insufficient. Record the command shape without secrets and
+mark unavailable usage or cost UNKNOWN. For document batches, open and compare
+the sample output before processing the remainder.
+
+If the probe fails or times out, record the actual result and whether the
+backend stopped. Follow the [ownership transfer rule](../SKILL.md#plan-and-approval) before reassignment.
+Use only an approved same-scope fallback; otherwise block the dependent work.
+Distinguish certificate trust failures from transient interruptions. Keep certificate
+verification enabled and retry only recoverable errors within the approved limit.
+Keep independent authorized work moving. Do not add probes for trivial tasks
+when current evidence already establishes the required capability.
+
 ### Optional Antigravity planning helper
 
 For a bounded planning/search task only, the documented invocation is:
