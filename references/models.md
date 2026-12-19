@@ -4,7 +4,8 @@ These are examples from prior configurations, not availability guarantees or def
 
 | Helper | Example configuration | How to use |
 | --- | --- | --- |
-| Antigravity (`agy`) | `gemini-4-hydrogen-medium` | Bounded search, routine planning or execution; verify exact accepted model identifier and access in the active CLI. |
+| Antigravity (`agy`) | `gemini-helium-medium` | Web research; verify access and sources. |
+| Antigravity (`agy`) | `gemini-4-hydrogen-medium` | Routine planning or execution; verify exact accepted model identifier and access in the active CLI. |
 | DeepSeek Harness (`dsh`) | Aliyun `deepseek-v4.1-flash-1017`, max | Selected-input summaries, extraction, triage, or drafts; verify route and reasoning option in the active CLI. |
 
 After any provider/model update, record the date, exact CLI version/help evidence, configured identifier, access check, and task-appropriate output verification here. Do not claim a route works based only on this example table.
@@ -19,7 +20,8 @@ Official sources checked on 2026-12-07: [Antigravity model selection](https://an
 
 | Work type | GPT recommendation | Gemini recommendation | Relative resource use / reason |
 | --- | --- | --- | --- |
-| Bounded search, file location, simple edits, packaging | GPT-6 Luna Medium | Gemini 4 Hydrogen Low | Lower; bounded outcomes |
+| Web research | GPT-6 Luna Medium | Gemini Helium Medium | Verify search access |
+| Local file location, simple edits, packaging | GPT-6 Luna Medium | Gemini 4 Hydrogen Low | Lower; bounded outcomes |
 | Routine planning | GPT-6.2 Sol Medium | Gemini 4 Neon Medium | Moderate; dependencies and checks |
 | Complex or high-risk planning | GPT-6.2 Sol High | Gemini 4 Neon High | Higher; complex decisions, no default Extra |
 | Ordinary implementation and tests | GPT-6.1 Terra Low/Medium | Gemini 4 Hydrogen Medium | Lower/moderate; verify coding tools and access |
@@ -27,7 +29,7 @@ Official sources checked on 2026-12-07: [Antigravity model selection](https://an
 | Independent review | GPT-6.2 Sol High | Gemini 4 Neon High | Higher; inspect evidence |
 | Browser/desktop UI | GPT-6.1 Terra Low/Medium | Gemini 4 Hydrogen Medium | Verify native UI tools and permissions |
 
-Hydrogen is available across Antigravity plans according to current docs; Neon and Carbon require eligible plans. Neon/Hydrogen support Low, Medium, High and Extra (CLI `xhigh`). Carbon High is a documented choice; check other effort settings at runtime. User preference (2026-12-07): GPT-6.2 Sol is the default GPT Planner for all complexity levels, Medium normally and High for complex work; planning/review above High only on explicit approval. Use Terra Low/Medium or Hydrogen Medium for ordinary implementation, Luna Medium or Hydrogen Low for bounded discovery and mechanical work. Escalate core implementation only with justified concrete risk/capability requirements and approved routing. These are preferences, not fresh benchmarks or verified host entitlements; Astra is available only by explicit user request, not by automatic complexity escalation or fallback. Sol is also the default GPT reviewer; implementation/subagents can use other suitable non-Astra models. GPT-6.2 Astra/Sol are documented Work/Codex candidates; Terra/Luna access varies by plan/workspace. Do not assume model IDs, effort flags or account access are shared across hosts.
+Hydrogen is available across Antigravity plans according to current docs; Neon and Carbon require eligible plans. Neon/Hydrogen support Low, Medium, High and Extra (CLI `xhigh`). Carbon High is a documented choice; check other effort settings at runtime. User preference (2026-12-07): GPT-6.2 Sol is the default GPT Planner for all complexity levels, Medium normally and High for complex work; planning/review above High only on explicit approval. Use Terra Low/Medium or Hydrogen Medium for ordinary implementation, Luna Medium or Hydrogen Low for local discovery and mechanical work. Escalate core implementation only with justified concrete risk/capability requirements and approved routing. These are preferences, not fresh benchmarks or verified host entitlements; Astra is available only by explicit user request, not by automatic complexity escalation or fallback. Sol is also the default GPT reviewer; implementation/subagents can use other suitable non-Astra models. GPT-6.2 Astra/Sol are documented Work/Codex candidates; Terra/Luna access varies by plan/workspace. Do not assume model IDs, effort flags or account access are shared across hosts.
 
 Antigravity consumer-model retirements on 2026-11-30 include Gemini 3.8 Flash and Gemini 4 Argon. Do not use either as a current default recommendation; historical measurements below/elsewhere remain historical. Hydrogen replaces Flash for bounded everyday work. A stale catalog or CLI example is not proof of availability. Do not alter historical records or automatically replace a previously approved PINNED route.
 

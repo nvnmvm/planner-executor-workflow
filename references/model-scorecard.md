@@ -34,7 +34,7 @@ Argo-Bench v1.4.3 让模型完成 210 个企业数据任务。下列分数是平
 
 |任务|3 分|2 分|选择依据|
 |---|---|---|---|
-|L0–1 摘要、字段提取、整理给定材料|DeepSeek V4.1 Flash 1017、Gemini 3.8 Flash|GPT-6 Luna|按材料和现有入口选，简单改动可由主代理直接完成|
+|L0–1 摘要、字段提取、整理给定材料|DeepSeek V4.1 Flash 1017、Gemini Helium Medium|GPT-6 Luna|按材料和现有入口选，简单改动可由主代理直接完成|
 |L1–2 需求清楚，拆步骤、依赖和验收条件|Gemini 4 Hydrogen、GPT-6.2 Sol|Gemini 4 Neon、GPT-6.1 Sol|有完整材料可交 Hydrogen 独立起草；需反复检查本地代码时选有仓库工具的 Sol|
 |L2 多约束、跨模块设计或复杂数据工作流|Gemini 4 Neon、GPT-6.2 Sol|Gemini 4 Hydrogen、Gemini 4 Argon|用输入输出、依赖、失败恢复及验证路径判断计划是否可执行|
 |L2 按批准方案查仓库、改代码和运行测试|GPT-6 Luna|GPT-6.2 Sol|Luna 已配置执行角色，需结合项目命令验收|
@@ -46,4 +46,4 @@ Argo-Bench v1.4.3 让模型完成 210 个企业数据任务。下列分数是平
 
 ## 当前推荐更新 · 2026-12-07
 
-以 [最新推荐与官方来源](models.md#current-recommendation-catalog--2026-12-07) 为准。2026-11-30 Antigravity 消费级 Gemini 3.8 Flash / Gemini 4 Argon 退役；历史分数保留，但不再作为默认候选。当前成本优先推荐（用户 2026-12-07 决定）：常规规划 Sol Medium / Neon Medium，复杂规划 Sol High / Neon High，规划及验收默认最高 High（超过 High 须用户明确批准）；常规执行 Terra Low/Medium / Hydrogen Medium，查找、简单修改和打包 Luna Medium / Hydrogen Low；确有权限、事务、迁移、并发等复杂核心风险才按获批计划用 Sol High / Neon High 执行；独立验收 Sol High / Neon High。Astra 仅明确点名，不自动升级。历史分数、历史配置与当前推荐分开，不声称低档实测已通过。每个计划按角色及实际子任务分别列 GPT 与 Gemini 的型号、档位、理由、资源、工具/宿主、可用性和首选；不可用或未核实明确标注，推荐不等于授权。现有高风险任务所要求的 GPT 独立验收保持不变。没有新的同场实测，不能把历史分数直接当成当前榜单。
+以 [最新推荐与官方来源](models.md#current-recommendation-catalog--2026-12-07) 为准。2026-11-30 Antigravity 消费级 Gemini 3.8 Flash / Gemini 4 Argon 退役；历史分数保留，但不再作为默认候选。当前成本优先推荐（用户 2026-12-07 决定）：常规规划 Sol Medium / Neon Medium，复杂规划 Sol High / Neon High，规划及验收默认最高 High（超过 High 须用户明确批准）；常规执行 Terra Low/Medium / Hydrogen Medium，网页检索 Luna Medium / Helium Medium；本地查找、简单修改和打包 Luna Medium / Hydrogen Low；确有权限、事务、迁移、并发等复杂核心风险才按获批计划用 Sol High / Neon High 执行；独立验收 Sol High / Neon High。Astra 仅明确点名，不自动升级。历史分数、历史配置与当前推荐分开，不声称低档实测已通过。每个计划按角色及实际子任务分别列 GPT 与 Gemini 的型号、档位、理由、资源、工具/宿主、可用性和首选；不可用或未核实明确标注，推荐不等于授权。现有高风险任务所要求的 GPT 独立验收保持不变。没有新的同场实测，不能把历史分数直接当成当前榜单。

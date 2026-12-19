@@ -1,6 +1,6 @@
 # 规划技能 · Planner–Executor Workflow
 
-每次计划分别推荐 GPT 和 Gemini 的 Planner、Executor、Reviewer 及实际子任务模型和档位，写明理由、成本、工具、可用性、首选及适用宿主组合。成本优先：规划 Sol Medium/High 或 Neon Medium/High（默认最高 High）；普通执行 Terra Low/Medium 或 Hydrogen Medium；简单查找与打包 Luna Medium 或 Hydrogen Low；高风险核心执行有理由才用 Sol High 或 Neon High。验收 Sol High / Neon High，保持项目验收责任。超过规划/验收 High 或使用 Astra 仅用户明确批准，不自动升级。[模型测评与任务分配](references/model-scorecard.md)
+每次计划分别推荐 GPT 和 Gemini 的 Planner、Executor、Reviewer 及实际子任务模型和档位，写明理由、成本、工具、可用性、首选及适用宿主组合。成本优先：规划 Sol Medium/High 或 Neon Medium/High（默认最高 High）；普通执行 Terra Low/Medium 或 Hydrogen Medium；网页检索 Luna Medium 或 Gemini Helium Medium；本地查找与打包 Luna Medium 或 Hydrogen Low；高风险核心执行有理由才用 Sol High 或 Neon High。验收 Sol High / Neon High，保持项目验收责任。超过规划/验收 High 或使用 Astra 仅用户明确批准，不自动升级。[模型测评与任务分配](references/model-scorecard.md)
 
 简体中文 · [English](README.en.md)
 
@@ -81,7 +81,7 @@ git clone https://github.com/nvnmvm/planner-executor-workflow.git skills/planner
 
 针对当前任务明确说出助手名称和任务范围。Codex 会先确认访问权限，只执行获准范围，并检查返回结果。
 
-- “这一步用 Antigravity 的 Gemini 4 Hydrogen 查一下这个参数的官方文档，附上来源。” Codex 用 `agy models` 核对型号，再通过 `agy -p` 的 `--model` 参数指定模型。
+- “这一步用 Antigravity 的 Gemini Helium Medium 查一下这个参数的官方文档，附上来源。” Codex 用 `agy models` 核对型号，再通过 `agy -p` 的 `--model` 参数指定模型。
 - “用 DeepSeek Harness 的阿里云 Flash 模型，从这段日志里提取错误信息。” Codex 通过 `dsh headless --patch` 选择已配置的提供商和模型，把日志片段从标准输入传入。
 
 ## 模型怎么更新

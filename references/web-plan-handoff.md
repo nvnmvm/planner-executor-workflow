@@ -15,7 +15,7 @@ Decisions and constraints: <only decisions that must be preserved>
 Approval: <evidence/date and scope by action: execute, post to named destination, release, deploy; unspecified = not authorized>
 Resume if applicable: <match IDs and baseline to progress/result and acceptance first; do not replay accepted work; resolve active ownership before continuing only approved unfinished steps>
 
-Role recommendations (separate from authorization; GPT Planner Sol Medium/High, Gemini Neon Medium/High; Reviewer Sol High/Neon High; ordinary Executor Terra Low/Medium or Hydrogen Medium; bounded lookup Luna Medium/Hydrogen Low; stronger core execution only with justified risk; planning/review above High and Astra only by explicit user request):
+Role recommendations (separate from authorization; GPT Planner Sol Medium/High, Gemini Neon Medium/High; Reviewer Sol High/Neon High; ordinary Executor Terra Low/Medium or Hydrogen Medium; web research Luna Medium/Helium Medium; local lookup Luna Medium/Hydrogen Low; stronger core execution only with justified risk; planning/review above High and Astra only by explicit user request):
 - Planner: <GPT model/effort/fit/cost/host/availability; Gemini model/effort/fit/cost/host/availability; preferred>
 - Executor: <GPT and Gemini, same fields; preferred; approved PINNED or CAPABILITY route>
 - Explorer/Subagent: <GPT and Gemini for each enabled role/subtask; N/A if disabled>

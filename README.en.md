@@ -1,6 +1,6 @@
 # Planner–Executor Workflow · 规划技能
 
-Every plan provides both GPT and Gemini recommendations by Planner, Executor, Reviewer, applicable subagent role and actual subtask, with reasoning effort, fit, cost, tools/host, availability and a preferred route. Prefer the lowest sufficient cost: plan with Sol Medium/High or Neon Medium/High (default ceiling High), execute ordinary changes with Terra Low/Medium or Hydrogen Medium, and use Luna Medium or Hydrogen Low for bounded lookup or packaging. Reserve Sol High/Neon High execution for justified difficult core work; review with Sol High/Neon High, preserving project-required acceptance. Astra and planning/review effort above High require explicit user approval. [Model scores and task routing](references/model-scorecard.md)
+Every plan provides both GPT and Gemini recommendations by Planner, Executor, Reviewer, applicable subagent role and actual subtask, with reasoning effort, fit, cost, tools/host, availability and a preferred route. Prefer the lowest sufficient cost: plan with Sol Medium/High or Neon Medium/High (default ceiling High), execute ordinary changes with Terra Low/Medium or Hydrogen Medium, and use Luna Medium or Helium Medium for web research and Luna Medium or Hydrogen Low for local lookup or packaging. Reserve Sol High/Neon High execution for justified difficult core work; review with Sol High/Neon High, preserving project-required acceptance. Astra and planning/review effort above High require explicit user approval. [Model scores and task routing](references/model-scorecard.md)
 
 English · [简体中文](README.md)
 
@@ -81,7 +81,7 @@ When Codex acts as Executor under a plan from another Planner, that original Pla
 
 Name the helper and job explicitly for this task. Codex verifies access, uses only the authorized scope, and reviews the result.
 
-- “Use Antigravity with Gemini 4 Hydrogen to look up the official documentation for this flag and give me the source.” Codex checks the model ID with `agy models` and passes it to `agy -p` via `--model`.
+- “Use Antigravity with Gemini Helium Medium to look up the official documentation for this flag and give me the source.” Codex checks the model ID with `agy models` and passes it to `agy -p` via `--model`.
 - “Use DeepSeek Harness with my configured Aliyun Flash model to extract the errors from this excerpt.” Codex selects the provider/model overlay with `dsh headless --patch` and sends the excerpt on standard input.
 
 ## Model updates
